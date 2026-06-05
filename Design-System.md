@@ -9,8 +9,8 @@ The base of the design system it's css.
 - immersive_scroll.css
 
 ### ThemeProvider
-Instead of passing a stylesheet to a scene, this lib uses a different approach 
-He manages every stylesheet as a <code>enum</code> to injet it in the scene.
+Instead of passing a stylesheet to a scene, this lib uses a different approach.  
+He manages every stylesheet as a <code>enum</code> to injet it in the scene.  
 The class to do that is a static <code>ThemeProvider</code> see a call.
 
 ```java
@@ -47,8 +47,8 @@ Follow the pattern to add a region.
     
 ```
 
-Region is the base class for all JavaFX Node controls and all layout containers.
-So manipulating its properties can be applied to another control everywhere.
+Region is the base class for all JavaFX Node controls and all layout containers.  
+So manipulating its properties can be applied to another control everywhere.  
 For example, the background color of a button can be changed to the primary color as well, or a Label background.
 ```java
     // 
@@ -56,3 +56,7 @@ For example, the background color of a button can be changed to the primary colo
     // will have the same effect
     region.getStyleClass().add("bg-primary");
 ```
+
+## Typographic
+
+![typographic](https://raw.githubusercontent.com/gleidsonmt/glad/refs/heads/dev/wall/headlines.png)
