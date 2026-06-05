@@ -59,4 +59,5 @@ For example, the background color of a button can be changed to the primary colo
 
 ## Typographic
 
+![typographic](https://raw.githubusercontent.com/gleidsonmt/glad/refs/heads/dev/wall/fonts.png)
 ![typographic](https://raw.githubusercontent.com/gleidsonmt/glad/refs/heads/dev/wall/headlines.png)
