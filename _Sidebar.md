@@ -9,5 +9,5 @@
 
 
 ### 🛠️ API Reference
-* [[vents]]
+* [[Events]]
 * [[Error Codes]]
