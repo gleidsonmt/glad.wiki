@@ -6,9 +6,8 @@
 ### 📘 Core Concepts
 * [[Architecture Overview]]
 * [[Configuration Options]]
-* [[Authentication & Security]]
+
 
 ### 🛠️ API Reference
-* [[REST API Methods]]
-* [[Webhooks & Events]]
+* [[vents]]
 * [[Error Codes]]
