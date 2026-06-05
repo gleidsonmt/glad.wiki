@@ -1,5 +1,5 @@
 ### 🚀 Getting Started
-* [[Home]]
+* [[Design System]]
 * [[Installation Guide]]
 * [[Quick Start Tutorial]]
 
