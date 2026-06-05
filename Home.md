@@ -1,14 +1,14 @@
 # Welcome to the glad wiki! 😀
 
 ## Starting
-Let's direct to the code
-
+That's the goal. Just do it.
+***
 ![HomePage](https://raw.githubusercontent.com/gleidsonmt/glad/refs/heads/dev/wall/homepage.png)
-That's the goal.
+***
 
-
+Let's direct to the code, it's a simple stack pane.
+I divide the methods that create components.
 ```java
-import io.github.gleidsonmt.dashboardfx.utils.Assets;
 
 public class HomePage extends StackPane {
 
@@ -120,27 +120,20 @@ public class HomePage extends StackPane {
     }
 }
 ```
-The ``ThemeProvider`` line is the target, it's a simple static class that install a bunch of css files to the scene.
-The rest of the code is well knowing by community except, I add the class Assets that get the logo.
-It's equal to use ``new Image(getClass().getResource("img.png").toExternalForm());``
+The ``ThemeProvider`` line is the target, it's a simple static class that install a bunch of CSS files to the scene.  
+The rest of the code is well knowing by community except for the class Assets that get the logo.  
+It's equal to use ``new Image(getClass().getResource("img.png").toExternalForm());``  
 Underground ThemeProvider add css files and the components have classes that matches.
 
+## 🚀 Start the app.
 
 ```java
-import io.github.gleidsonmt.glad.base.Root;
-import io.github.gleidsonmt.glad.theme.Css;
-import io.github.gleidsonmt.glad.theme.ThemeProvider;
-import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
-
 public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        StackPane body = new StackPane(new Label("Welcome to Glad."));
-        Scene scene = new Scene(body, 800, 600);
-        ThemeProvider.install(scene, Css.DEFAULT);
+        Scene scene = new Scene(new HomePage(), 800, 600);
+        ThemeProvider.install(scene, Css.ALL);
         stage.setScene(root);
         stage.show();
     }
