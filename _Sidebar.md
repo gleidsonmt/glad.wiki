@@ -4,9 +4,9 @@
 * [[Quick Start Tutorial]]
 
 ### 📘 Core Concepts
+* [[Design System]]
 * [[Architecture Overview]]
 * [[Configuration Options]]
-* [[Design System]]
 
 ### 🛠️ API Reference
 * [[Events]]
