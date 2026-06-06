@@ -51,13 +51,33 @@ Region is the base class for all JavaFX Node controls and all layout containers.
 So manipulating its properties can be applied to another control everywhere.  
 For example, the background color of a button can be changed to the primary color as well, or a Label background.
 ```java
-    // 
-    var region = new Region();
-    // will have the same effect
-    region.getStyleClass().add("bg-primary");
+var region = new Region();
+// will have the same effect
+region.getStyleClass().add("bg-primary");
 ```
 
+Also can use as a variable
+```java
+var region = new Region();
+//region.setStyle("-fx-backgournd-color: -[color_name];")
+region.setStyle("-fx-background-color: -primary;")
+```
+
+
 ## Typographic
+The typographic uses only two fonts.
+Can be called using the same method above.
+
+```java
+ThemeProvider.install(scene, Font.Poppins, Font.INSTAGRAM);
+```
 
 ![typographic](https://raw.githubusercontent.com/gleidsonmt/glad/refs/heads/dev/wall/fonts.png)
 ![typographic](https://raw.githubusercontent.com/gleidsonmt/glad/refs/heads/dev/wall/headlines.png)
+
+To add a region
+```java
+var text = new Text();
+//text.getStyleClass().add("font-[font_name]")
+text.getStyleClass().add("font-instagram");
+```
