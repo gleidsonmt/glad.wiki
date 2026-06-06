@@ -1,141 +1,275 @@
 # Welcome to the glad wiki! 😀
 
 ## Starting
-That's the goal. Just do it.
-***
-![HomePage](https://raw.githubusercontent.com/gleidsonmt/glad/refs/heads/dev/wall/homepage.png)
-***
+I've been creating some personal projects around the years, I have my favorite frameworks, libraries and apis.  
+On React, I just love tailwind, on flutter scaffolding and go on.  
+But I've been really getting in trouble when talking about JavaFx.  
+Every time I started a new project I took some time to setting, that's really annoying.  
+To change that I decide to make a project where my libs are together.
 
-Let's direct to the code, it's a simple stack pane.
-I divide the methods that create components.
-```java
+## Css
+I like css.. but creating a longer master.css file is not readable, and hard to maintain.  
+Creating many css files is most terrible, making CSS changes can be affect the whole project, and casuse more work to find it.
 
-public class HomePage extends StackPane {
+My solution is way to put all necessary files together and pass optional, using a design system to maintain consistency.  
+Go on [Design System](Design system link).
 
-    public HomePage() {
-        this.getStyleClass().addAll("padding-20");
-        getChildren().setAll(createScroll());
-    }
 
-    private ScrollPane createScroll() {
-        ScrollPane scroll = new ScrollPane(createBody());
-        scroll.setFitToWidth(true);
-        scroll.setFitToHeight(true);
-        return scroll;
-    }
 
-    private Node createBody() {
-        return new VBox(createNav(), createWrapper());
-    }
+[//]: # (Starting with CSS files, my implementation involves enums every a design system is based on advanced guidelines by google.  )
 
-    private Node createNav() {
-        GridPane grid = new GridPane();
+[//]: # (The every component uses this system, they can be combined to create consistency components, pages etc.   )
 
-        Node links = createLinks();
-        Node logo = createLogo();
-        Node loginLink = createLoginLink();
+[//]: # (So for things like responsive, alert system a root class is used.  )
 
-        grid.getChildren().addAll(logo, links, loginLink);
+[//]: # (The [DashboardFx]&#40;link&#41; explore this components)
 
-        GridPane.setConstraints(logo, 0, 0);
-        GridPane.setConstraints(links, 1, 0);
-        GridPane.setConstraints(loginLink, 2, 0);
+[//]: # ()
+[//]: # (***)
 
-        GridPane.setHalignment(logo, HPos.LEFT);
-        GridPane.setHalignment(loginLink, HPos.RIGHT);
-        GridPane.setHgrow(links, Priority.ALWAYS);
-        return grid;
-    }
+[//]: # (![HomePage]&#40;https://raw.githubusercontent.com/gleidsonmt/glad/refs/heads/dev/wall/homepage.png&#41;)
 
-    private Node createWrapper() {
-        VBox box = new VBox(createAnnouncement(), createTitle(), createLegend(), createActions());
-        box.setSpacing(20);
-        box.setAlignment(Pos.CENTER);
-        VBox.setVgrow(box, Priority.ALWAYS);
-        return box;
-    }
+[//]: # (***)
 
-    private Node createLinks() {
-        Hyperlink features = new Hyperlink("Features");
-        Hyperlink company = new Hyperlink("Company");
-        Hyperlink marketplace = new Hyperlink("Marketplace");
+[//]: # ()
+[//]: # (Let's direct to the code, it's a simple stack pane.)
 
-        Hyperlink product = new Hyperlink("Product");
+[//]: # (I divide the methods that create components.)
 
-        TilePane box = new TilePane(product, features, company, marketplace);
-        box.getChildren().forEach(el -> el.getStyleClass().addAll("h5"));
-        box.setAlignment(Pos.CENTER);
-        return box;
-    }
+[//]: # (```java)
 
-    private Node createLogo() {
-        AvatarView avatar = new AvatarView();
-        avatar.setImage(Assets.getImage("logo_128.png"));
-        return avatar;
-    }
+[//]: # ()
+[//]: # (public class HomePage extends StackPane {)
 
-    private Node createAnnouncement() {
-        Text text = new Text("Announcing our next round of funding.");
-        text.getStyleClass().addAll("h4", "font-instagram");
-        HBox box = new HBox(new TextFlow(text), createLoginLink());
-        box.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
-        box.getStyleClass().addAll("padding-10", "border-2", "border-light-gray-2", "round", "align-center");
-        return box;
-    }
+[//]: # ()
+[//]: # (    public HomePage&#40;&#41; {)
 
-    private Node createLoginLink() {
-        Hyperlink login = new Hyperlink("Login");
-        login.getStyleClass().addAll("h5", "display-right", "min-w-100");
-        login.setGraphic(new SVGIcon(Icon.ARROW_RIGHT_ALT));
-        return login;
-    }
+[//]: # (        this.getStyleClass&#40;&#41;.addAll&#40;"padding-20"&#41;;)
 
-    private Node createLegend() {
-        return createText("Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua."
-                , "");
-    }
+[//]: # (        getChildren&#40;&#41;.setAll&#40;createScroll&#40;&#41;&#41;;)
 
-    private Node createTitle() {
-        return createText("Data to enrich your online business", "h2", "bold");
-    }
+[//]: # (    })
 
-    private Node createText(String _text, String... classes) {
-        Text text = new Text(_text);
-        text.getStyleClass().addAll(classes);
-        TextFlow textFlow = new TextFlow(text);
-        textFlow.setTextAlignment(TextAlignment.CENTER);
-        textFlow.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
-        return textFlow;
-    }
+[//]: # ()
+[//]: # (    private ScrollPane createScroll&#40;&#41; {)
 
-    private Node createActions() {
-        HBox box = new HBox();
-        box.getStyleClass().addAll("align-center", "spacing-5");
-        Button button = new Button("Get Started");
-        button.getStyleClass().addAll("radius-5");
-        Hyperlink hyperlink = new Hyperlink("Learn More");
-        box.getChildren().setAll(button, hyperlink);
-        box.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
-        return box;
-    }
-}
-```
-The ``ThemeProvider`` line is the target, it's a simple static class that install a bunch of CSS files to the scene.  
-The rest of the code is well knowing by community except for the class Assets that get the logo.  
-It's equal to use ``new Image(getClass().getResource("img.png").toExternalForm());``  
-Underground ThemeProvider add css files and the components have classes that matches.
+[//]: # (        ScrollPane scroll = new ScrollPane&#40;createBody&#40;&#41;&#41;;)
 
-## 🚀 Start the app.
+[//]: # (        scroll.setFitToWidth&#40;true&#41;;)
 
-```java
-public class App extends Application {
+[//]: # (        scroll.setFitToHeight&#40;true&#41;;)
 
-    @Override
-    public void start(Stage stage) throws IOException {
-        Scene scene = new Scene(new HomePage(), 800, 600);
-        ThemeProvider.install(scene, Css.ALL);
-        stage.setScene(root);
-        stage.show();
-    }
-}
-```
+[//]: # (        return scroll;)
+
+[//]: # (    })
+
+[//]: # ()
+[//]: # (    private Node createBody&#40;&#41; {)
+
+[//]: # (        return new VBox&#40;createNav&#40;&#41;, createWrapper&#40;&#41;&#41;;)
+
+[//]: # (    })
+
+[//]: # ()
+[//]: # (    private Node createNav&#40;&#41; {)
+
+[//]: # (        GridPane grid = new GridPane&#40;&#41;;)
+
+[//]: # ()
+[//]: # (        Node links = createLinks&#40;&#41;;)
+
+[//]: # (        Node logo = createLogo&#40;&#41;;)
+
+[//]: # (        Node loginLink = createLoginLink&#40;&#41;;)
+
+[//]: # ()
+[//]: # (        grid.getChildren&#40;&#41;.addAll&#40;logo, links, loginLink&#41;;)
+
+[//]: # ()
+[//]: # (        GridPane.setConstraints&#40;logo, 0, 0&#41;;)
+
+[//]: # (        GridPane.setConstraints&#40;links, 1, 0&#41;;)
+
+[//]: # (        GridPane.setConstraints&#40;loginLink, 2, 0&#41;;)
+
+[//]: # ()
+[//]: # (        GridPane.setHalignment&#40;logo, HPos.LEFT&#41;;)
+
+[//]: # (        GridPane.setHalignment&#40;loginLink, HPos.RIGHT&#41;;)
+
+[//]: # (        GridPane.setHgrow&#40;links, Priority.ALWAYS&#41;;)
+
+[//]: # (        return grid;)
+
+[//]: # (    })
+
+[//]: # ()
+[//]: # (    private Node createWrapper&#40;&#41; {)
+
+[//]: # (        VBox box = new VBox&#40;createAnnouncement&#40;&#41;, createTitle&#40;&#41;, createLegend&#40;&#41;, createActions&#40;&#41;&#41;;)
+
+[//]: # (        box.setSpacing&#40;20&#41;;)
+
+[//]: # (        box.setAlignment&#40;Pos.CENTER&#41;;)
+
+[//]: # (        VBox.setVgrow&#40;box, Priority.ALWAYS&#41;;)
+
+[//]: # (        return box;)
+
+[//]: # (    })
+
+[//]: # ()
+[//]: # (    private Node createLinks&#40;&#41; {)
+
+[//]: # (        Hyperlink features = new Hyperlink&#40;"Features"&#41;;)
+
+[//]: # (        Hyperlink company = new Hyperlink&#40;"Company"&#41;;)
+
+[//]: # (        Hyperlink marketplace = new Hyperlink&#40;"Marketplace"&#41;;)
+
+[//]: # ()
+[//]: # (        Hyperlink product = new Hyperlink&#40;"Product"&#41;;)
+
+[//]: # ()
+[//]: # (        TilePane box = new TilePane&#40;product, features, company, marketplace&#41;;)
+
+[//]: # (        box.getChildren&#40;&#41;.forEach&#40;el -> el.getStyleClass&#40;&#41;.addAll&#40;"h5"&#41;&#41;;)
+
+[//]: # (        box.setAlignment&#40;Pos.CENTER&#41;;)
+
+[//]: # (        return box;)
+
+[//]: # (    })
+
+[//]: # ()
+[//]: # (    private Node createLogo&#40;&#41; {)
+
+[//]: # (        AvatarView avatar = new AvatarView&#40;&#41;;)
+
+[//]: # (        avatar.setImage&#40;Assets.getImage&#40;"logo_128.png"&#41;&#41;;)
+
+[//]: # (        return avatar;)
+
+[//]: # (    })
+
+[//]: # ()
+[//]: # (    private Node createAnnouncement&#40;&#41; {)
+
+[//]: # (        Text text = new Text&#40;"Announcing our next round of funding."&#41;;)
+
+[//]: # (        text.getStyleClass&#40;&#41;.addAll&#40;"h4", "font-instagram"&#41;;)
+
+[//]: # (        HBox box = new HBox&#40;new TextFlow&#40;text&#41;, createLoginLink&#40;&#41;&#41;;)
+
+[//]: # (        box.setMaxSize&#40;Region.USE_PREF_SIZE, Region.USE_PREF_SIZE&#41;;)
+
+[//]: # (        box.getStyleClass&#40;&#41;.addAll&#40;"padding-10", "border-2", "border-light-gray-2", "round", "align-center"&#41;;)
+
+[//]: # (        return box;)
+
+[//]: # (    })
+
+[//]: # ()
+[//]: # (    private Node createLoginLink&#40;&#41; {)
+
+[//]: # (        Hyperlink login = new Hyperlink&#40;"Login"&#41;;)
+
+[//]: # (        login.getStyleClass&#40;&#41;.addAll&#40;"h5", "display-right", "min-w-100"&#41;;)
+
+[//]: # (        login.setGraphic&#40;new SVGIcon&#40;Icon.ARROW_RIGHT_ALT&#41;&#41;;)
+
+[//]: # (        return login;)
+
+[//]: # (    })
+
+[//]: # ()
+[//]: # (    private Node createLegend&#40;&#41; {)
+
+[//]: # (        return createText&#40;"Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua.")
+
+[//]: # (                , ""&#41;;)
+
+[//]: # (    })
+
+[//]: # ()
+[//]: # (    private Node createTitle&#40;&#41; {)
+
+[//]: # (        return createText&#40;"Data to enrich your online business", "h2", "bold"&#41;;)
+
+[//]: # (    })
+
+[//]: # ()
+[//]: # (    private Node createText&#40;String _text, String... classes&#41; {)
+
+[//]: # (        Text text = new Text&#40;_text&#41;;)
+
+[//]: # (        text.getStyleClass&#40;&#41;.addAll&#40;classes&#41;;)
+
+[//]: # (        TextFlow textFlow = new TextFlow&#40;text&#41;;)
+
+[//]: # (        textFlow.setTextAlignment&#40;TextAlignment.CENTER&#41;;)
+
+[//]: # (        textFlow.setMaxSize&#40;Region.USE_PREF_SIZE, Region.USE_PREF_SIZE&#41;;)
+
+[//]: # (        return textFlow;)
+
+[//]: # (    })
+
+[//]: # ()
+[//]: # (    private Node createActions&#40;&#41; {)
+
+[//]: # (        HBox box = new HBox&#40;&#41;;)
+
+[//]: # (        box.getStyleClass&#40;&#41;.addAll&#40;"align-center", "spacing-5"&#41;;)
+
+[//]: # (        Button button = new Button&#40;"Get Started"&#41;;)
+
+[//]: # (        button.getStyleClass&#40;&#41;.addAll&#40;"radius-5"&#41;;)
+
+[//]: # (        Hyperlink hyperlink = new Hyperlink&#40;"Learn More"&#41;;)
+
+[//]: # (        box.getChildren&#40;&#41;.setAll&#40;button, hyperlink&#41;;)
+
+[//]: # (        box.setMaxSize&#40;Region.USE_PREF_SIZE, Region.USE_PREF_SIZE&#41;;)
+
+[//]: # (        return box;)
+
+[//]: # (    })
+
+[//]: # (})
+
+[//]: # (```)
+
+[//]: # (The ``ThemeProvider`` line is the target, it's a simple static class that install a bunch of CSS files to the scene.  )
+
+[//]: # (The rest of the code is well knowing by community except for the class Assets that get the logo.  )
+
+[//]: # (It's equal to use ``new Image&#40;getClass&#40;&#41;.getResource&#40;"img.png"&#41;.toExternalForm&#40;&#41;&#41;;``  )
+
+[//]: # (Underground ThemeProvider add css files and the components have classes that matches.)
+
+[//]: # ()
+[//]: # (## 🚀 Start the app.)
+
+[//]: # (```java)
+
+[//]: # (public class App extends Application {)
+
+[//]: # ()
+[//]: # (    @Override)
+
+[//]: # (    public void start&#40;Stage stage&#41; throws IOException {)
+
+[//]: # (        Scene scene = new Scene&#40;new HomePage&#40;&#41;, 800, 600&#41;;)
+
+[//]: # (        ThemeProvider.install&#40;scene, Css.ALL&#41;;)
+
+[//]: # (        stage.setScene&#40;root&#41;;)
+
+[//]: # (        stage.show&#40;&#41;;)
+
+[//]: # (    })
+
+[//]: # (})
+
+[//]: # (```)
