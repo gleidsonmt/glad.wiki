@@ -12,7 +12,7 @@ I like css.. but creating a longer master.css file is not readable, and hard to 
 Creating many css files is most terrible, making CSS changes can be affect the whole project, and casuse more work to find it.
 
 My solution is way to put all necessary files together and pass optional, using a design system to maintain consistency.  
-Go on [Design System](Design system link).
+Go on [Design System](Design-System).
 
 
 
